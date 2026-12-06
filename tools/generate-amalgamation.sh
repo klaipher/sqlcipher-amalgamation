@@ -7,7 +7,7 @@ SRC=${1:?path to sqlcipher checkout}
 DEST=${2:-$(cd "$(dirname "$0")/.." && pwd)}
 cd "$SRC"
 ./configure --with-tempstore=yes --enable-fts5 \
-  CFLAGS="-DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown -DSQLCIPHER_CRYPTO_CC"
+  CFLAGS="-DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_INIT_MUTEXED=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown -DSQLCIPHER_CRYPTO_CC"
 make sqlite3.c sqlite3.h   # also copies sqlite3ext.h and ext/session/sqlite3session.h to the root
 cp sqlite3.c "$DEST/sqlite3.c"
 mkdir -p "$DEST/headers/sqlcipher"
