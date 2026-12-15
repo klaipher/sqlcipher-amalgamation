@@ -1,8 +1,8 @@
 # sqlcipher-amalgamation (Nanogram)
 
-SQLCipher 4.21.0 on SQLite 3.54.1, as a pre-generated amalgamation: `sqlite3.c` plus the public headers in
+SQLCipher 4.22.0 on SQLite 3.55.0, as a pre-generated amalgamation: `sqlite3.c` plus the public headers in
 `headers/sqlcipher/` (`sqlite3.h`, `sqlite3ext.h`, `sqlite3session.h`). One source for Nanogram iOS, macOS and Android.
-Branch `nanogram`. Generated from the official SQLCipher `v4.21.0` tag (commit `367f8d64f425`) with
+Branch `nanogram`. Generated from the official SQLCipher `v4.22.0` tag (commit `9c847bda1c2a`) with
 `tools/generate-amalgamation.sh` (checksums in `SHA256SUMS`); the amalgamation is kept pristine, never hand-edited.
 
 Keep SQLite at 3.51.3 or later (WAL-reset corruption fix; the app and the notification extension share one WAL database).
@@ -22,7 +22,7 @@ defined. Since 4.21.0, SQLCipher recommends `SQLITE_EXTRA_INIT_MUTEXED=sqlcipher
 SQLCipher's setup under `sqlite3_initialize()`'s mutex, before SQLite reports itself initialized, so a connection opened
 on another thread cannot reach the codec before the setup finishes. It needs `SQLITE_EXTRA_INIT` too (sqlcipher.c
 `#error`s on `_MUTEXED` alone). Without a `SQLCIPHER_CRYPTO_*` define the codec
-defaults to OpenSSL. Without `SQLITE_HAS_CODEC` none of this applies and the file compiles as plain SQLite 3.54.1.
+defaults to OpenSSL. Without `SQLITE_HAS_CODEC` none of this applies and the file compiles as plain SQLite 3.55.0.
 
 | Flag | iOS | macOS | Android |
 | --- | --- | --- | --- |
@@ -39,6 +39,6 @@ defaults to OpenSSL. Without `SQLITE_HAS_CODEC` none of this applies and the fil
 - iOS (Bazel `BUILD`): also `-Wno-ambiguous-macro` and `-Wno-#warnings`. Include path `<sqlcipher/sqlite3.h>`.
 - macOS (`Package.swift`, the same module as iOS): the iOS set plus the four Mac-only defines above.
 - Android (CMake, `TMessagesProj/jni/CMakeLists.txt`): compiles the amalgamation without `SQLITE_HAS_CODEC`, so the
-  SQLCipher codec is compiled out and the library is plain SQLite 3.54.1; Android never sets a key. Do not set
+  SQLCipher codec is compiled out and the library is plain SQLite 3.55.0; Android never sets a key. Do not set
   `SQLITE_DQS=0` or `SQLITE_OMIT_DEPRECATED` (existing Android code relies on legacy behaviour). The include path is
   `headers/`, and the wrapper includes `<sqlcipher/sqlite3.h>`.

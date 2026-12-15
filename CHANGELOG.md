@@ -4,6 +4,17 @@ Newest first.
 
 ## Unreleased
 
+- SQLCipher 4.22.0 on SQLite 3.55.0, regenerated from the official `v4.22.0` tag (commit `9c847bda1c2a`) with
+  `tools/generate-amalgamation.sh`, unmodified (still pristine, no local patch to carry). SQLCipher: `sqlcipher_export()`
+  is registered at connection initialization (no startup race, available on every connection); better error handling in
+  rekey. SQLite 3.54.1 -> 3.55.0 (2026-12-07) brings the upstream fixes the SQLCipher notice calls out ("especially if
+  they open untrusted databases or process user supplied SQL"); the R-Tree extension evaluates constraints more
+  precisely (a very small slowdown), which the apps do not use. No new `#error` or compile flag: the flag tables in
+  the README are unchanged. Android compiles without `SQLITE_HAS_CODEC`, so only the SQLite part reaches it.
+- `SHA256SUMS` and the version check in `tools/verify.py` move to 4.22.0 / 3.55.0.
+
+### Before this (4.21.0, fdc3aca)
+
 - SQLCipher 4.21.0 on SQLite 3.54.1 (dfffb89), regenerated from the official `v4.21.0` tag (commit `367f8d64f425`) with
   `tools/generate-amalgamation.sh`, unmodified. SQLite is unchanged and the three headers are byte-identical; only the
   SQLCipher code in `sqlite3.c` changed. Fixes that matter for the Apple apps, which compile the codec:
