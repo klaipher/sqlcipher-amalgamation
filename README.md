@@ -34,10 +34,11 @@ defaults to OpenSSL. Without `SQLITE_HAS_CODEC` none of this applies and the fil
 | `SQLITE_THREADSAFE=1`, `SQLITE_TEMP_STORE=2`, `SQLITE_OMIT_LOAD_EXTENSION`, `HAVE_USLEEP=1`, `NDEBUG=1` | yes | yes | yes |
 | `SQLITE_ENABLE_FTS5`, `SQLITE_DEFAULT_MEMSTATUS=0`, `SQLITE_MAX_MMAP_SIZE=0`, `SQLITE_ENABLE_QPSG` | yes | yes | no |
 | `SQLITE_OMIT_DECLTYPE`, `SQLITE_OMIT_PROGRESS_CALLBACK`, `SQLITE_OMIT_DEPRECATED` | yes | yes | no |
-| `SQLITE_OMIT_SHARED_CACHE`, `SQLITE_MAX_EXPR_DEPTH=0`, `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `SQLITE_USE_ALLOCA` | no | yes | no |
+| `SQLITE_OMIT_SHARED_CACHE` | yes | yes | no |
+| `SQLITE_MAX_EXPR_DEPTH=0`, `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `SQLITE_USE_ALLOCA` | no | yes | no |
 
 - iOS (Bazel `BUILD`): also `-Wno-ambiguous-macro` and `-Wno-#warnings`. Include path `<sqlcipher/sqlite3.h>`.
-- macOS (`Package.swift`, the same module as iOS): the iOS set plus the four Mac-only defines above.
+- macOS (`Package.swift`, the same module as iOS): the iOS set plus the three Mac-only defines above.
 - Android (CMake, `TMessagesProj/jni/CMakeLists.txt`): compiles the amalgamation without `SQLITE_HAS_CODEC`, so the
   SQLCipher codec is compiled out and the library is plain SQLite 3.55.0; Android never sets a key. Do not set
   `SQLITE_DQS=0` or `SQLITE_OMIT_DEPRECATED` (existing Android code relies on legacy behaviour). The include path is

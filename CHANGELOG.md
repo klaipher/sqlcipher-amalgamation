@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- README flag table: iOS now defines `SQLITE_OMIT_SHARED_CACHE` too (as macOS already did); no Apple connection uses the
+  shared cache. Documentation only, the amalgamation is unchanged.
 - SQLCipher 4.22.0 on SQLite 3.55.0, regenerated from the official `v4.22.0` tag (commit `9c847bda1c2a`) with
   `tools/generate-amalgamation.sh`, unmodified (still pristine, no local patch to carry). SQLCipher: `sqlcipher_export()`
   is registered at connection initialization (no startup race, available on every connection); better error handling in
